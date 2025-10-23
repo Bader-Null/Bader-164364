@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bader Al-Zoubi - 164364</title>
+    <link rel="stylesheet" href="style.css" />
+    <meta name="description" content="Contact Bader — Cybersecurity student (Fourth Year). Send your message via the form." />
+</head>
+<body>
+
+    <header>
+        <h1>Contact Me</h1>
+    </header>
+    
+    <nav aria-label="Main Navigation">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li aria-current="page"><a href="contact.html">Contact Me</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section>
+            <h2>Contact Form</h2>
+            <p id="status" aria-live="polite" style="margin:0;"></p>
+
+            <form id="contactForm" action="#" method="post" novalidate>
+                <fieldset>
+                    <legend>Send me a message</legend>
+
+                    <label for="name">Full Name:</label>
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        required
+                        autocomplete="name"
+                        minlength="3"
+                        placeholder="e.g., Bader Al-Zoubi"
+                    />
+
+                    <label for="email">Email Address:</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        required
+                        autocomplete="email"
+                        placeholder="e.g., cys@cit.just.edu.jo"
+                    />
+
+                    <label for="country">Country:</label>
+                    <input
+                        type="text"
+                        id="country"
+                        name="country"
+                        required
+                        autocomplete="country-name"
+                        minlength="2"
+                        placeholder="e.g., Jordan"
+                    />
+
+                    <label for="message">Your Message:</label>
+                    <textarea
+                        id="message"
+                        name="message"
+                        rows="5"
+                        required
+                        minlength="10"
+                        placeholder="Write your message here..."
+                    ></textarea>
+
+                    <button type="submit">Send</button>
+                </fieldset>
+            </form>
+        </section>
+    </main>
+
+    <script>
+    (function () {
+        const form = document.getElementById("contactForm");
+        const status = document.getElementById("status");
+
+        form.addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            const name = document.getElementById("name").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const country = document.getElementById("country").value.trim();
+            const message = document.getElementById("message").value.trim();
+
+            if (!name || !email || !country || !message) {
+                status.textContent = "Please fill all fields before submitting.";
+                alert("Please fill all fields before submitting.");
+                return;
+            }
+
+            if (name.length < 3 || message.length < 10) {
+                status.textContent = "Please provide a longer name/message.";
+                alert("Please provide a longer name/message.");
+                return;
+            }
+
+            alert("Form submitted successfully!");
+            status.textContent = "Your message was submitted. Thank you!";
+            form.reset();
+        });
+    })();
+    </script>
+
+</body>
+</html>
